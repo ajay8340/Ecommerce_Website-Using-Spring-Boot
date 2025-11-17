@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{base :: layout(~{::section})}">
+<head>
+  <meta charset="UTF-8">
+  <title>Category Management</title>
+  
+  
+  
+</head>
+<body>
+<section>
+  <div class="container-fluid p-5 mt-5">
+    <div class="row">
+
+      <!-- Left Column: Add Category -->
+      <div class="col-md-3">
+        <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+          <div class="card-header text-center">
+            <p class="fs-4">Add Category</p>
+
+            <!-- Success Message -->
+            <th:block th:if="${session.succMsg}">
+              <p class="text-success fw-bold">[[${session.succMsg}]]</p>
+              <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+            </th:block>
+
+            <!-- Error Message -->
+            <th:block th:if="${session.errorMsg}">
+              <p class="text-danger fw-bold">[[${session.errorMsg}]]</p>
+              <th:block th:text="${@commnServiceImpl.removeSessionMessage()}"></th:block>
+            </th:block>
+          </div>
+
+          <div class="card-body">
+            <form action="/admin/saveCategory" method="post" enctype="multipart/form-data">
+
+              <!-- Category Name -->
+              <div class="mb-3">
+                <label class="form-label">Enter Category</label>
+                <input type="text" name="name" class="form-control">
+              </div>
+
+              <!-- Status -->
+              <div class="mb-3">
+                <label class="form-label">Status</label>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" checked value="true" name="isActive" id="flexRadioDefault1">
+                  <label class="form-check-label" for="flexRadioDefault1">Active</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isActive" value="false" id="flexRadioDefault2">
+                  <label class="form-check-label" for="flexRadioDefault2">Inactive</label>
+                </div>
+              </div>
+
+              <!-- Upload Image -->
+              <div class="mb-3">
+                <label class="form-label">Upload Image</label>
+                <input type="file" name="file" class="form-control">
+              </div>
+
+              <button class="btn btn-primary col-md-12 mt-2">Save</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Category Details -->
+      <div class="col-md-8">
+        <div class="card shadow-sm p-3 mb-5 bg-body-tertiary rounded">
+          <div class="card-header text-center fs-4">Category Details</div>
+          <div class="card-body">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col">Sl No</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Image</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:each="cat, cStat : ${categorys}">
+                  <th scope="row">[[${cStat.count}]]</th>
+                  <td>[[${cat.name}]]</td>
+                  <td><span th:text="${cat.isActive} ? 'true' : 'false'"></span></td>
+                  <td>
+                   <img th:src="@{'/img/category_img-20250911T174455Z-1-001/' + ${cat.imageName}}"
+     width="50px" height="50px" alt="Category Image">
+
+                  </td>
+                  <td>
+                   <a th:href="@{/admin/loadEditCategory/{id}(id=${cat.id})}"
+   class="btn btn-primary btn-sm">
+   <i class="fa-solid fa-pen-to-square fa-1x"></i>Edit
+</a>
+                   
+                   
+                    <a th:href="@{'/admin/deleteCategory/' + ${cat.id}}" class="btn btn-sm btn-danger">Delete</a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+</body>
+</html>

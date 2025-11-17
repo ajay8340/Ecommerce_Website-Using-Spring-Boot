@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="base :: layout(~{::section})">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Order Page</title>
+</head>
+
+<body>
+  <section>
+    <div class="container mt-5 p-5">
+      <form action="/user/save-order" method="post">
+        <div class="row">
+          <!-- LEFT SIDE: ADDRESS FORM -->
+          <div class="col-md-6">
+
+            <div class="mb-5 row">
+              <p class="text-center fs-2">Billing Address</p>
+              <hr>
+              <input type="text" name="firstName" placeholder="First Name"
+                class="form-control col" required>
+
+              <input type="text" name="lastName" placeholder="Last Name"
+                class="form-control col ms-2" required>
+            </div>
+
+            <div class="mb-5 row">
+              <input type="email" name="email" placeholder="Email"
+                class="form-control col" required>
+
+              <input type="text" name="mobileNo" placeholder="Mobile Number"
+                class="form-control col ms-2" required>
+            </div>
+
+            <div class="mb-5 row">
+              <input type="text" name="address" placeholder="Address"
+                class="form-control col" required>
+
+              <input type="text" name="city" placeholder="City"
+                class="form-control col ms-2" required>
+            </div>
+
+            <div class="mb-5 row">
+              <input type="text" name="state" placeholder="State"
+                class="form-control col" required>
+
+              <input type="number" name="pincode" placeholder="Pincode"
+                class="form-control col ms-2" required>
+            </div>
+
+          </div>
+
+          <!-- RIGHT SIDE: PAYMENT DETAILS -->
+          <div class="col-md-6">
+            <p class="text-center fs-4">Payment Type</p>
+            <hr>
+
+            <div class="card">
+              <div class="card-body">
+                <table class="table table-borderless">
+                  <tbody>
+                    <tr>
+                      <td>Total Price</td>
+                      <td>:</td>
+                      <td>&#8377; [[${orderPrice}]]</td>
+                    </tr>
+                    <tr>
+                      <td>Delivery Fee</td>
+                      <td>:</td>
+                      <td>&#8377; 250</td>
+                    </tr>
+                    <tr>
+                      <td>Tax</td>
+                      <td>:</td>
+                      <td>&#8377; 100</td>
+                    </tr>
+                    <tr class="border-top">
+                      <td>Total Price</td>
+                      <td>:</td>
+                      <td>&#8377; [[${totalOrderPrice}]]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card shadow p-3 mb-5 mt-2 bg-body-tertiary rounded">
+              <div class="card-body">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold">Select Payment Type</label>
+                  <select class="form-control" name="paymentType" required>
+                    <option value="">-- Select Payment Method --</option>
+                    <option value="COD">Cash On Delivery</option>
+                    <option value="ONLINE">Online Payment</option>
+                  </select>
+                </div>
+
+                <button type="submit" class="btn bg-primary text-white col-md-12">
+                  Place Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+</body>
+
+</html>

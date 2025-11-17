@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="base :: layout(~{::section})">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+</head>
+<body>
+<section>
+
+  <div class="container p-5">
+    <!-- Bold Heading -->
+    <p class="text-center fs-3 mt-4 fw-bold">Admin Dashboard</p>
+
+    <!-- Cards Row -->
+    <div class="row mt-4">
+
+      <!-- Add Product -->
+      <div class="col-md-4 mb-4">
+        <a href="/admin/loadAddProduct" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-primary">
+              <i class="fa-solid fa-square-plus fa-3x"></i>
+              <h4>Add Product</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Add Category -->
+      <div class="col-md-4 mb-4">
+        <a href="/admin/category" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-warning">
+              <i class="fa-solid fa-list fa-3x"></i>
+              <h4>Add Category</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- View Product -->
+      <div class="col-md-4 mb-4">
+        <a href="/admin/products" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-success">
+              <i class="fa-solid fa-table-list fa-3x"></i>
+              <h4>View Product</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Orders -->
+      <div class="col-md-4 mb-4">
+        <a href="/admin/orders" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-warning">
+              <i class="fa-solid fa-box-archive fa-3x"></i>
+              <h4>Orders</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Users -->
+      <div class="col-md-4 mb-4">
+        <a href="/admin/users" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-primary">
+              <i class="fa-solid fa-circle-user fa-3x"></i>
+              <h4>Users</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Add Admin -->
+      <div class="col-md-4 mb-4">
+        <a href="#" class="text-decoration-none">
+          <div class="card shadow p-3 bg-body rounded">
+            <div class="card-body text-center text-primary">
+              <i class="fa-solid fa-user-plus fa-3x"></i>
+              <h4>Add Admin</h4>
+            </div>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+</section>
+</body>
+</html>
